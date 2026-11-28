@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vaultx"
+version = "0.1.0"
+description = "VAULT-X blockchain tracing engine"
+requires-python = ">=3.11"
+dependencies = [
+    "aiohttp",
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic>=2",
+    "sqlalchemy>=2",
+    "pyyaml",
+    "pandas",
+    "jinja2",
+    "sse-starlette",
+    "networkx",
+    "python-dotenv",
+    "neo4j",
+    "psycopg2-binary",
+    "python-jose[cryptography]",
+    "passlib[bcrypt]",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+]
+
+[tool.setuptools.packages.find]
+include = ["vaultx*", "app*"]
+exclude = ["data*", "tests*"]
